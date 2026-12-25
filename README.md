@@ -55,6 +55,8 @@ The Solana Trading Bot helps you trade tokens on the Pump.fun on Solana blockcha
 
 ## Usage
 
+**Trading is disabled.** Both scripts print a warning and stop before reading your wallet file, because trading worked by sending your private key to `pumpapi.fun`. Older copies and forks of this repo still send it, so don't run those. The commands below are kept for reference.
+
 - **Run the trading bot**:
   \`\`\`sh
   node script.mjs

@@ -1,9 +1,22 @@
+// Trading is disabled. Buying and selling worked by sending the wallet's private
+// key to pumpapi.fun, so stop here, before the wallet file is read.
+console.error(`
+sell.js is disabled and did nothing.
+
+To trade, this bot sent your wallet's private key to a third-party server
+(pumpapi.fun). Whoever controls that domain can receive the key, and anyone
+who has the key can take everything in the wallet.
+
+If you have ever used this bot to trade, treat that wallet's key as exposed:
+create a new wallet with a new seed phrase, move everything to it, and stop
+using the old one.
+`);
+process.exit(1);
+
 require('dotenv').config();
-const axios = require('axios');
 const { Keypair, Connection, clusterApiUrl, PublicKey } = require('@solana/web3.js');
 const { AccountLayout } = require('@solana/spl-token');
 const fs = require('fs');
-const bs58 = require('bs58');
 
 const SOLANA_WALLET_PATH = process.env.SOLANA_WALLET_PATH;
 
@@ -26,24 +39,8 @@ try {
 const payer = Keypair.fromSecretKey(privateKey);
 const connection = new Connection(clusterApiUrl('mainnet-beta'));
 
-const pumpFunSell = async (mint, amount) => {
-    const url = "https://pumpapi.fun/api/trade";
-    const data = {
-        trade_type: "sell",
-        mint,
-        amount, // Amount in tokens
-        slippage: 5,
-        priorityFee: 0.003, // Adjust priority fee if needed
-        userPrivateKey: bs58.encode(privateKey)
-    };
-
-    try {
-        const response = await axios.post(url, data);
-        return response.data.tx_hash;
-    } catch (error) {
-        console.error(`Error executing sell transaction: ${error.message}`, error.response?.data);
-        return null;
-    }
+const pumpFunSell = async () => {
+    throw new Error('Trading is disabled: it required sending the private key to a third party.');
 };
 
 const fetchSPLTokens = async () => {
