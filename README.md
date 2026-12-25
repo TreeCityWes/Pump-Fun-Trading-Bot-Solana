@@ -1,3 +1,14 @@
+> [!CAUTION]
+> **Trading is disabled in this version. Do not run older copies or forks: they can send your wallet's private key to a third-party server.**
+>
+> To buy or sell, earlier versions of `script.mjs` and `sell.js` sent your full private key to `pumpapi.fun`. Both scripts now print a warning and stop before reading your wallet file, but clones and forks made before this change still contain the old code. Whoever controls that domain can receive the key, and anyone who has the key can take everything in the wallet.
+>
+> The domain has changed hands since this code was written in 2024. [Its homepage](https://pumpapi.fun/), checked on 2026-12-24, says it was purchased in 2026 and that its previous owners and their 2024 GitHub code are not affiliated with the current owner. We have no evidence that the current owner has misused any keys.
+>
+> **If you have ever used this bot to trade,** treat that wallet's key as exposed. Create a new wallet with a new seed phrase, move everything to it, and stop using the old one.
+>
+> Earlier versions of `script.mjs` also turned off TLS certificate checks. Turning them back on does **not** make an old copy safe: it would still send your private key to the server.
+
 ## Pump.fun Solana Trading and Sniping Bot
 ![Screenshot](bot.png)
 

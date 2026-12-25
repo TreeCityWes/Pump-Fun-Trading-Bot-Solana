@@ -10,8 +10,6 @@ import contrib from 'blessed-contrib';
 
 const { Builder } = pkg;
 
-process.env.NODE_TLS_REJECT_UNAUTHORIZED = '0';
-
 const SOLANA_WALLET_PATH = process.env.SOLANA_WALLET_PATH;
 const DEVELOPER_ADDRESS = '8bXf8Rg3u4Prz71LgKR5mpa7aMe2F4cSKYYRctmqro6x'; 
 
