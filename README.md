@@ -1,13 +1,13 @@
 > [!CAUTION]
-> **Do not run this bot. It sends your wallet's private key to a third-party server.**
+> **Trading is disabled in this version. Do not run older copies or forks: they can send your wallet's private key to a third-party server.**
 >
-> To buy or sell, `script.mjs` and `sell.js` send your full private key to `pumpapi.fun`. Whoever controls that domain can receive the key, and anyone who has the key can take everything in the wallet.
+> To buy or sell, earlier versions of `script.mjs` and `sell.js` sent your full private key to `pumpapi.fun`. Both scripts now print a warning and stop before reading your wallet file, but clones and forks made before this change still contain the old code. Whoever controls that domain can receive the key, and anyone who has the key can take everything in the wallet.
 >
 > The domain has changed hands since this code was written in 2024. [Its homepage](https://pumpapi.fun/), checked on 2026-12-24, says it was purchased in 2026 and that its previous owners and their 2024 GitHub code are not affiliated with the current owner. We have no evidence that the current owner has misused any keys.
 >
 > **If you have ever used this bot to trade,** treat that wallet's key as exposed. Create a new wallet with a new seed phrase, move everything to it, and stop using the old one.
 >
-> `script.mjs` also used to turn off TLS certificate checks. They are back on, but that does **not** make the bot safe: your private key is still sent to the server.
+> Earlier versions of `script.mjs` also turned off TLS certificate checks. Turning them back on does **not** make an old copy safe: it would still send your private key to the server.
 
 ## Pump.fun Solana Trading and Sniping Bot
 ![Screenshot](bot.png)
@@ -65,6 +65,8 @@ The Solana Trading Bot helps you trade tokens on the Pump.fun on Solana blockcha
    \`\`\`
 
 ## Usage
+
+**Trading is disabled.** Both scripts print a warning and stop before reading your wallet file, because trading worked by sending your private key to `pumpapi.fun`. Older copies and forks of this repo still send it, so don't run those. The commands below are kept for reference.
 
 - **Run the trading bot**:
   \`\`\`sh

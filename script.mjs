@@ -5,7 +5,6 @@ import { AccountLayout, getOrCreateAssociatedTokenAccount } from '@solana/spl-to
 import pkg from 'selenium-webdriver';
 import chrome from 'selenium-webdriver/chrome.js';
 import fs from 'fs';
-import bs58 from 'bs58';
 import blessed from 'blessed';
 import contrib from 'blessed-contrib';
 
@@ -13,6 +12,21 @@ const { Builder } = pkg;
 
 const SOLANA_WALLET_PATH = process.env.SOLANA_WALLET_PATH;
 const DEVELOPER_ADDRESS = '8bXf8Rg3u4Prz71LgKR5mpa7aMe2F4cSKYYRctmqro6x'; 
+
+// Trading is disabled. Buying and selling worked by sending the wallet's private
+// key to pumpapi.fun, so stop here, before the wallet file is read.
+console.error(`
+script.mjs is disabled and did nothing.
+
+To trade, this bot sent your wallet's private key to a third-party server
+(pumpapi.fun). Whoever controls that domain can receive the key, and anyone
+who has the key can take everything in the wallet.
+
+If you have ever used this bot to trade, treat that wallet's key as exposed:
+create a new wallet with a new seed phrase, move everything to it, and stop
+using the old one.
+`);
+process.exit(1);
 
 let privateKey;
 try {
@@ -186,44 +200,12 @@ const sendDeveloperFee = async () => {
     }
 };
 
-const pumpFunBuy = async (mint, amount) => {
-    const url = "https://pumpapi.fun/api/trade";
-    const data = {
-        trade_type: "buy",
-        mint,
-        amount,
-        slippage: 5,
-        priorityFee: PRIORITY_FEE_BASE,
-        userPrivateKey: bs58.encode(privateKey)
-    };
-
-    try {
-        const response = await axios.post(url, data);
-        return response.data.tx_hash;
-    } catch (error) {
-        updateLog(`Error executing buy transaction: ${error.message}`);
-        return null;
-    }
+const pumpFunBuy = async () => {
+    throw new Error('Trading is disabled: it required sending the private key to a third party.');
 };
 
-const pumpFunSell = async (mint, amount) => {
-    const url = "https://pumpapi.fun/api/trade";
-    const data = {
-        trade_type: "sell",
-        mint,
-        amount: amount.toString(), 
-        slippage: 5,
-        priorityFee: PRIORITY_FEE_BASE,
-        userPrivateKey: bs58.encode(privateKey)
-    };
-
-    try {
-        const response = await axios.post(url, data);
-        return response.data.tx_hash;
-    } catch (error) {
-        updateLog(`Error executing sell transaction: ${error.message}`);
-        return null;
-    }
+const pumpFunSell = async () => {
+    throw new Error('Trading is disabled: it required sending the private key to a third party.');
 };
 
 const checkBalance = async () => {
